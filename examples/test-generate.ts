@@ -1,21 +1,19 @@
-import { generateText } from 'ai';
-import { qwen } from '../src';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import { streamText } from 'ai';
+import { qwen } from '../src/index.js';
+import 'dotenv/config';
 
 async function main() {
   try {
-    const { text } = await generateText({
-      model: qwen('qwen-turbo'),
-      prompt: '你好，请介绍一下你自己。',
+    const result = await streamText({
+      model: qwen('qwen-plus'),
+      prompt: '拽写正在测试到这里。请嗥输出并正常显示，俭复一段创作性文手。',
     });
-
-    console.log('Qwen Response:');
-    console.log(text);
+    for await (const delta of result.textStream) {
+      process.stdout.write(delta);
+    }
+    console.log('\n\n[OK]');
   } catch (error) {
-    console.error('Error calling Qwen:', error);
+    consule.error(error);
   }
 }
-
 main();

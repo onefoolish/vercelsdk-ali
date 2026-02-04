@@ -1,4 +1,5 @@
-import { QwenLanguageModel, QwenLanguageModelSettings, QwenModelId } from './qwen-language-model';
+import { QwenLanguageModel } from './qwen-language-model.js';
+import type { QwenLanguageModelSettings, QwenModelId } from './qwen-language-model.js';
 
 export interface QwenProvider {
   (modelId: QwenModelId, settings?: QwenLanguageModelSettings): QwenLanguageModel;

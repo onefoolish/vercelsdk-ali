@@ -1,2 +1,2 @@
-export * from './qwen-provider';
-export * from './qwen-language-model';
+export * from './qwen-provider.js';
+export * from './qwen-language-model.js';
